@@ -1,0 +1,10 @@
+{
+  "source_directory": "modeling/degradation/mechanistic_cell/scenario_demo",
+  "label": "Synthetic meeting demonstration; no scientific model execution",
+  "sha256": {
+    "modeling/degradation/mechanistic_cell/scenario_demo/build.py": "1978c04b42cd88cff2c87a5a3995331938a89371000f27f68a100394a5bbfe89",
+    "modeling/degradation/mechanistic_cell/scenario_demo/web/index.html": "5e9fa3068ec7da22ff323b6fe1990617a7ee5e90dfe8973610fc8ec45984fd59",
+    "modeling/degradation/mechanistic_cell/scenario_demo/web/scenario.css": "39e04107f697ec3ea0616bffb2052582b4e12264cc80262069795b2265101a9b",
+    "modeling/degradation/mechanistic_cell/scenario_demo/web/scenario.js": "6120be3f37c2708ee40ab7702a73b5c90fac7494aa346aeee775004379f4249f"
+  }
+}

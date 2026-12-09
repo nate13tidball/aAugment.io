@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An illustrative battery site: availability, cycling stress, and lifetime capacity across three operating scenarios.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://aaugment.io/lifetime-scenarios/">
+  <title>Lifetime scenarios | aAugment</title>
+  <link rel="icon" href="/assets/brand/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/homepage/homepage.css">
+  <link rel="stylesheet" href="/lifetime-scenarios/scenario.css">
+  <script defer src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>
+  <script defer src="/lifetime-scenarios/scenario.js"></script>
+<!-- shared-site-assets:start -->
+  <link rel="stylesheet" href="/assets/analytics/choice.css">
+  <script defer src="/assets/analytics/choice.js" data-analytics-hosts="aaugment.io,www.aaugment.io" data-analytics-exclude-prefixes="/dev"></script>
+  <script src="/assets/site/theme.js"></script>
+  <link rel="stylesheet" href="/assets/site/site.css">
+  <script defer src="/assets/site/site.js"></script>
+  <script defer src="/assets/site/header-access.js"></script>
+  <!-- shared-site-assets:end -->
+</head>
+<body class="scenario-page">
+<!-- shared-header:start -->
+<div class="wh-header">
+  <header class="site-header frame" aria-label="Site header">
+    <div class="brand brand-lockup"><a class="brand-link" href="/" aria-label="aAugment home"><img src="/assets/brand/full-logo.png" alt="aAugment — Utility Energy Solutions" width="2129" height="872"></a></div>
+    <a class="wh-discuss-site" href="/#contact">Contact</a>
+    <details class="menu contents-menu" id="site-menu">
+      <summary aria-label="Open site menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+      <div class="contents wh-menu-panel">
+        <nav aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/solution-explained/">View Technical Solution</a>
+          <a href="/modeling-demos/">View Modeling Demo</a>
+          <a href="/lifetime-scenarios/">Lifetime Scenarios</a>
+          <a href="/presentations/">Presentations</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+        <nav aria-label="On this page"><p class="wh-menu-heading">On this page</p><a href="#availability-section">01 Site availability →</a><a href="#cycling-section">02 Typical cycling →</a><a href="#parameters">03 Extracted parameters →</a><a href="#lifetime-section">04 Lifetime likelihood</a></nav>
+
+        <fieldset class="wh-appearance"><legend>Appearance</legend>
+          <label><input type="radio" name="site-theme" value="light" checked> Light</label>
+          <label><input type="radio" name="site-theme" value="dark"> Dark</label>
+          <label><input type="radio" name="site-theme" value="system"> System</label>
+        </fieldset>
+        <button type="button" class="wh-motion-toggle" aria-pressed="false">Pause animations</button>
+        <button type="button" class="wh-analytics-settings" data-analytics-settings>Analytics: Choose</button>
+        <a href="/privacy/">Privacy</a>
+        <noscript><p>Appearance preferences require JavaScript. Navigation remains available.</p></noscript>
+      </div>
+    </details>
+  </header>
+</div>
+<!-- shared-header:end -->
+<a class="scenario-skip" href="#main">Skip to scenario</a>
+<main id="main" class="scenario-shell">
+  <section class="scenario-hero">
+    <div class="hero-top"><span class="eyebrow">/ Battery lifetime planning</span><span class="demo-tag"><i></i> Illustrative demo</span></div>
+    <h1>One site.<br><span>Different futures.</span></h1>
+    <div class="hero-bottom"><p>Availability shapes cycling. Cycling shapes aging. Explore how one operating change carries through the site’s lifetime.</p><a class="scenario-contact" href="/#contact">Discuss a site assessment ↗</a></div>
+    <div class="site-spec"><span>Example site</span><strong>40 MW / 100 MWh</strong><span>20 packs</span><span>No augmentation</span></div>
+    <p class="provenance">All data and ranges are synthetic, for discussion. No Con Edison site records or calibrated forecasts are shown.</p>
+  </section>
+  <nav class="scenario-flow" aria-label="Scenario story">
+    <a href="#availability-section"><span>01</span> Site availability <b aria-hidden="true">→</b></a>
+    <a href="#cycling-section"><span>02</span> Typical cycling <b aria-hidden="true">→</b></a>
+    <a href="#parameters"><span>03</span> Extracted parameters <b aria-hidden="true">→</b></a>
+    <a href="#lifetime-section"><span>04</span> Lifetime likelihood</a>
+  </nav>
+  <section class="scenario-picker" aria-label="Operating scenario">
+    <div class="section-heading"><span>/ Select a scenario</span><span>01 — 03</span></div>
+    <div class="scenario-buttons" role="group" aria-label="Scenario selection">
+      <button type="button" data-scenario="baseline" aria-pressed="true"><span class="choice-number">01 / Reference</span><strong>Baseline operation</strong><span>Routine outages · moderate cycling</span></button>
+      <button type="button" data-scenario="stress" aria-pressed="false"><span class="choice-number">02 / Higher stress</span><strong>Accelerated wear</strong><span>More faults · harder cycling</span></button>
+      <button type="button" data-scenario="firmware" aria-pressed="false"><span class="choice-number">03 / Firmware change</span><strong>Better balancing</strong><span>Month-three update · +5 pp recovery</span></button>
+    </div>
+    <div class="scenario-story" aria-live="polite"><span id="scenario-counter">01 / 03</span><div><h2 id="scenario-name">Baseline operation</h2><p id="scenario-story">Routine service, occasional faults, and a moderate daily cycle establish the reference case.</p></div><button type="button" id="next-scenario" aria-label="Next scenario">Next scenario →</button></div>
+  </section>
+  <div id="chart-status" role="status">Loading illustrative scenarios…</div>
+  <noscript><p>Interactive charts require JavaScript. The three scenarios compare baseline operation, accelerated wear, and improved balancing.</p></noscript>
+  <div id="scenario-content" hidden>
+    <dl class="metric-strip" aria-live="polite">
+      <div><dt>Six-month availability</dt><dd id="metric-availability">—</dd><span id="availability-delta">Time-weighted available share</span></div>
+      <div><dt>Daily cycling</dt><dd id="metric-cycles">—</dd><span>Equivalent full cycles / day</span></div>
+      <div><dt>Calendar stress</dt><dd id="metric-stress">—</dd><span>Illustrative index · baseline = 1</span></div>
+      <div><dt>Year <span id="metric-year-label">10</span> capacity retained</dt><dd id="metric-capacity">—</dd><span>All equipment available · median</span></div>
+    </dl>
+    <section class="chart-section" id="availability-section">
+      <div class="section-heading"><span>/ Availability</span><span>(01)</span></div>
+      <div class="panel-heading"><div><h2>Six months. Every interruption.</h2><p>Available share of site power, including partial outages. Full-site outages reach zero.</p></div><span class="chart-tag">180 days · 3-hour intervals</span></div>
+      <div class="plot-card"><div id="availability-chart" class="chart availability-chart" role="img" aria-label="Site availability across six months"></div>
+        <div class="legend"><span><i class="legend-solid"></i>Selected scenario</span><span><i class="legend-dash"></i>Baseline reference</span><span>Hover to inspect events</span></div>
+      </div>
+      <div class="event-grid" id="event-ledger"></div>
+      <div class="insight"><span class="insight-label">Scenario effect</span><p id="availability-insight"></p></div>
+    </section>
+    <section class="chart-section" id="cycling-section">
+      <div class="section-heading"><span>/ Operating duty</span><span>(02)</span></div>
+      <div class="panel-heading"><div><h2>Two days inside the scenario.</h2><p>A representative window in month four connects site dispatch to the stress experienced by available cells.</p></div><span class="chart-tag">48 hours · 15-minute intervals</span></div>
+      <div class="plot-card"><div id="cycling-chart" class="chart cycling-chart" role="img" aria-label="Two-day site power and state of charge"></div><div class="legend"><span><i class="legend-solid"></i>Power · + discharge / − charge</span><span><i class="legend-dash"></i>State of charge</span></div></div>
+      <div class="parameters" id="parameters"><div class="parameter-intro"><span class="eyebrow">/ Extracted parameters</span><h3>From duty<br>to aging inputs.</h3><p>Power, cycle depth, temperature, and time at high charge describe the operating exposure.</p><p>Calendar stress is an illustrative proxy derived from temperature and time above 80% SOC.</p></div><div class="table-wrap"><table><caption>Two-day operating summary</caption><thead><tr><th scope="col">Parameter</th><th scope="col">Selected</th><th scope="col">Baseline</th></tr></thead><tbody id="parameters-body"></tbody></table></div></div>
+    </section>
+    <section class="chart-section" id="lifetime-section">
+      <div class="section-heading"><span>/ Lifetime outcome</span><span>(03)</span></div>
+      <div class="panel-heading"><div><h2>The operating story becomes<br>the lifetime trajectory.</h2><p>Capacity assumes all equipment available. Outages remain separate; balancing recovers access without reversing cell aging.</p></div><span class="chart-tag">25-year horizon</span></div>
+      <div class="forecast-card">
+        <div class="forecast-toolbar"><div><h3>Likelihood of capacity loss</h3><p>Illustrative scenario weights at year <strong id="histogram-year">10</strong>; each distribution sums to 100%.</p></div><span class="forecast-badge" id="forecast-range"></span></div>
+        <div id="histogram-chart" class="chart histogram-chart" role="img" aria-label="Illustrative distribution of capacity loss at the selected year"></div>
+        <div class="curve-heading"><h3>Capacity retained over life</h3><span>Shaded range and error bars: P10–P90 of assumed draws</span></div>
+        <div id="degradation-chart" class="chart degradation-chart" role="img" aria-label="Twenty-five-year capacity trajectory with illustrative uncertainty"></div>
+        <div class="year-control"><label for="forecast-year">Service year <output id="selected-year" for="forecast-year">10</output></label><input type="range" id="forecast-year" min="1" max="25" step="1" value="10" aria-label="Forecast service year"><div class="year-labels"><span>Year 1</span><span>Year 25</span></div></div>
+        <div class="legend"><span><i class="legend-solid"></i>Selected scenario</span><span><i class="legend-dash"></i>Baseline reference</span><span>Assumed distribution · not calibrated confidence</span></div>
+      </div>
+      <div class="insight"><span class="insight-label">Planning implication</span><p id="planning-insight"></p></div>
+    </section>
+    <section class="scenario-close"><h2>Operations today.<br>Capacity tomorrow.</h2><p>A site assessment replaces these illustrative inputs with permitted records, reviewed assumptions, and engineering checks.</p><a class="scenario-contact" href="/#contact">Discuss a site assessment ↗</a></section>
+  </div>
+</main>
+<footer class="scenario-footer"><span>aAugment · Lifetime scenario explorer</span><a href="/modeling-demos/">Technical modeling demo ↗</a></footer>
+</body>
+</html>
