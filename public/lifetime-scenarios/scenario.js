@@ -7,7 +7,7 @@
   let source, selected = 'baseline', year = 10, revision = 0, rendering = false;
   function theme() {
     const dark = document.documentElement.dataset.theme === 'dark';
-    return { green: dark ? '#80db86' : '#137c19', muted: dark ? '#b4c4b8' : '#536157', bg: dark ? '#19211c' : '#fff', grid: dark ? '#36453b' : '#e3e8e3', text: dark ? '#edf3ed' : '#202220', fill: dark ? 'rgba(128,219,134,.16)' : 'rgba(22,158,24,.12)' };
+    return { energy: dark ? '#9bafbd' : '#60717b', green: dark ? '#80db86' : '#137c19', muted: dark ? '#b4c4b8' : '#536157', bg: dark ? '#19211c' : '#fff', grid: dark ? '#36453b' : '#e3e8e3', text: dark ? '#edf3ed' : '#202220', fill: dark ? 'rgba(128,219,134,.16)' : 'rgba(22,158,24,.12)' };
   }
   function layout(extra = {}) {
     const t = theme();
@@ -43,7 +43,7 @@
     ];
     el('parameters-body').innerHTML = rows.map(([label, key, format]) => `<tr><th scope="row">${label}</th><td>${format(m[key], m)}</td><td>${format(base[key], base)}</td></tr>`).join('');
     const eventCards = [
-      ['Pack service', 'Month 1 + month 6', 'Individual packs leave service while the remaining site stays available.'],
+      ['Pack service', 'Recurring across all six months', 'Individual packs leave service while the remaining site stays available.'],
       ['Pack faults', selected === 'stress' ? 'Recurring interruptions' : 'Month 2', selected === 'stress' ? 'More frequent faults reduce availability and concentrate duty.' : 'Fault isolation temporarily removes part of the site.'],
       ['Firmware rollout', 'Month 3', selected === 'firmware' ? 'A brief rollout outage precedes a sustained +5 percentage-point recovery.' : 'A brief rollout outage returns to the existing availability envelope.'],
       ['Full-site outage', 'Month 5 · 12 hours', 'A shared outage takes all packs out of service.'],
@@ -66,19 +66,26 @@
     const t = theme(), isBase = selected === 'baseline';
     metrics(s, b);
     const a = s.availability, ba = b.availability;
-    const traces = isBase ? [] : [line('Baseline', ba.map(p=>p.day), ba.map(p=>p.available), true, { hovertemplate: '%{y:.1f}% baseline<extra></extra>' })];
-    traces.push(line(s.name, a.map(p=>p.day), a.map(p=>p.available), false, { fill: 'tozeroy', fillcolor: t.fill, line: { color:t.green,width:2.4,shape:'hv' }, customdata: a.map(p=>p.event), hovertemplate: 'Day %{x:.1f}<br>%{y:.1f}% available<br>%{customdata}<extra></extra>' }));
+    const traces = isBase ? [] : [line('Baseline power', ba.map(p=>p.day), ba.map(p=>p.available), true, { hovertemplate: '%{y:.1f}% baseline<extra></extra>' })];
+    traces.push(line('Power availability', a.map(p=>p.day), a.map(p=>p.available), false, { fill: 'tozeroy', fillcolor: t.fill, line: { color:t.green,width:2.4,shape:'hv' }, customdata: a.map(p=>p.event), hovertemplate: 'Day %{x:.1f}<br>%{y:.1f}% available<br>%{customdata}<extra></extra>' }));
+    traces.push(line('Full-pack energy availability', a.map(p=>p.day), a.map(p=>p.energy_available), false, {line:{color:t.energy,width:1.7},customdata:a.map(p=>p.event),hovertemplate:'Day %{x:.1f}<br>%{y:.1f}% full-pack energy available<br>%{customdata}<extra></extra>'}));
     const annotations = selected === 'firmware' ? [{x:90,y:98,xref:'x',yref:'y',text:'+5 pp after update',showarrow:true,arrowhead:0,ax:85,ay:-10,font:{size:16,color:t.green},bgcolor:t.bg}] : [];
-    await Plotly.react(el('availability-chart'), traces, layout({ xaxis:axis('',{range:[0,180],tickvals:[0,30,60,90,120,150,180],ticktext:['Start','M1','M2','M3','M4','M5','M6']}), yaxis:axis('Available power (%)',{range:[0,105],ticksuffix:'%',dtick:25}), annotations, shapes:[{type:'line',x0:90,x1:90,y0:0,y1:1,yref:'paper',line:{color:t.muted,width:1,dash:'dot'}}] }), config);
+    await Plotly.react(el('availability-chart'), traces, layout({ xaxis:axis('',{range:[0,180],tickvals:[0,30,60,90,120,150,180],ticktext:['Start','M1','M2','M3','M4','M5','M6']}), yaxis:axis('Available capability (%)',{range:[0,105],ticksuffix:'%',dtick:25}), annotations, shapes:[{type:'line',x0:90,x1:90,y0:0,y1:1,yref:'paper',line:{color:t.muted,width:1,dash:'dot'}}] }), config);
     const c = s.cycling;
     await Plotly.react(el('cycling-chart'), [
       line('Site power',c.map(p=>p.hour),c.map(p=>p.power),false,{line:{color:t.green,width:2.5,shape:'hv'},fill:'tozeroy',fillcolor:t.fill,hovertemplate:'%{y:.1f} MW<extra>Site power</extra>'}),
       line('State of charge',c.map(p=>p.hour),c.map(p=>p.soc),true,{yaxis:'y2',hovertemplate:'%{y:.1f}% SOC<extra></extra>'}),
     ], layout({margin:{l:64,r:64,t:30,b:55},xaxis:axis('',{range:[0,48],tickvals:[0,12,24,36,48],ticktext:['Day 1','12:00','Day 2','12:00','End']}),yaxis:axis('Power (MW)',{range:[-40,40],zeroline:true,zerolinecolor:t.muted}),yaxis2:axis('SOC (%)',{overlaying:'y',side:'right',range:[0,100],showgrid:false,ticksuffix:'%'}),shapes:[{type:'line',x0:24,x1:24,y0:0,y1:1,yref:'paper',line:{color:t.muted,width:1,dash:'dot'}}]}),config);
     const histogram = [];
-    if(!isBase) histogram.push({type:'bar',name:'Baseline',x:source.bin_centers,y:b.forecast[year].histogram,marker:{color:t.muted},opacity:.25,width:1.8,hovertemplate:'%{x:.0f}% loss (±1 pp)<br>%{y:.1f}% assumed weight<extra>Baseline</extra>'});
-    histogram.push({type:'bar',name:s.name,x:source.bin_centers,y:s.forecast[year].histogram,marker:{color:t.green},opacity:.75,width:1.7,hovertemplate:'%{x:.0f}% loss (±1 pp)<br>%{y:.1f}% assumed weight<extra>Selected scenario</extra>'});
-    await Plotly.react(el('histogram-chart'),histogram,layout({margin:{l:64,r:32,t:20,b:65},barmode:'overlay',hovermode:'closest',xaxis:axis('Capacity lost (%)',{range:[0,100],ticksuffix:'%',dtick:20}),yaxis:axis('Weight (%)',{rangemode:'tozero',ticksuffix:'%'})}),config);
+    if(!isBase) histogram.push({type:'bar',name:'Baseline',x:source.bin_centers,y:b.forecast[year].histogram,marker:{color:t.muted},opacity:.25,width:source.bin_width*.9,hovertemplate:'%{x:.2f}% loss (0.25 pp bin)<br>%{y:.1f}% assumed weight<extra>Baseline</extra>'});
+    histogram.push({type:'bar',name:s.name,x:source.bin_centers,y:s.forecast[year].histogram,marker:{color:t.green},opacity:.75,width:source.bin_width*.86,hovertemplate:'%{x:.2f}% loss (0.25 pp bin)<br>%{y:.1f}% assumed weight<extra>Selected scenario</extra>'});
+    const occupied = source.bin_centers.filter((_,i)=>histogram.some(trace=>trace.y[i]>0));
+    const lower = Math.min(...occupied)-source.bin_width/2;
+    const upper = Math.max(...occupied)+source.bin_width/2;
+    const span = Math.max(8, upper-lower+2), center = (lower+upper)/2;
+    const left = Math.max(0, Math.min(100-span, center-span/2));
+    const histogramRange = [left, Math.min(100,left+span)];
+    await Plotly.react(el('histogram-chart'),histogram,layout({margin:{l:64,r:32,t:20,b:65},barmode:'overlay',hovermode:'closest',xaxis:axis('Capacity lost (%)',{range:histogramRange,ticksuffix:'%',nticks:6}),yaxis:axis('Weight (%)',{rangemode:'tozero',ticksuffix:'%'})}),config);
     const f=s.forecast, x=f.map(p=>p.year), p=f[year];
     const curves=[line('P10',x,f.map(p=>p.p10),false,{line:{width:0},hoverinfo:'skip'}),line('P90',x,f.map(p=>p.p90),false,{line:{width:0},fill:'tonexty',fillcolor:t.fill,hoverinfo:'skip'})];
     if(!isBase) curves.push(line('Baseline median',x,b.forecast.map(p=>p.median),true,{hovertemplate:'%{y:.1f}% retained<extra>Baseline</extra>'}));

@@ -20,15 +20,27 @@ for(const selected of ['stress','firmware','baseline']){
   await settle();
   assert.equal(el('scenario-name').textContent,data.scenarios[selected].name);
   assert.equal(buttons.find(b=>b.dataset.scenario===selected).attrs['aria-pressed'],'true');
-  assert.equal(plots['availability-chart'].traces.at(-1).y.length,1440);
+  const availability=plots['availability-chart'].traces;
+  assert.equal(availability.at(-2).name,'Power availability');
+  assert.equal(availability.at(-1).name,'Full-pack energy availability');
+  assert.deepEqual(Array.from(availability.at(-1).y),data.scenarios[selected].availability.map(p=>p.energy_available));
+  assert.equal(availability.at(-1).y.length,1440);
   assert.equal(plots['cycling-chart'].traces[0].y.length,193);
   assert.ok(el('parameters-body').innerHTML.includes(data.scenarios[selected].metrics.charge_mw.toFixed(1)));
   assert.ok(window.location.href.includes(`scenario=${selected}`));
-  for(const year of [1,10,25]){
+  for(const year of Array.from({length:25},(_,i)=>i+1)){
     el('forecast-year').handlers.input({target:{value:String(year)}});
     await settle();
     assert.equal(String(el('histogram-year').textContent),String(year));
     assert.deepEqual(Array.from(plots['histogram-chart'].traces.at(-1).y),data.scenarios[selected].forecast[year].histogram);
+    const hist=plots['histogram-chart'], range=hist.layout.xaxis.range;
+    assert.ok(range[1]-range[0]<50);
+    for(const trace of hist.traces) trace.y.forEach((weight,i)=>{
+      if(weight>0){
+        assert.ok(trace.x[i]-data.bin_width/2 >= range[0]-1e-9);
+        assert.ok(trace.x[i]+data.bin_width/2 <= range[1]+1e-9);
+      }
+    });
     assert.equal(plots['degradation-chart'].traces.at(-1).x[0],year);
     assert.equal(el('metric-capacity').textContent,`${data.scenarios[selected].forecast[year].median.toFixed(1)}%`);
   }

@@ -82,17 +82,18 @@
   <noscript><p>Interactive charts require JavaScript. The three scenarios compare baseline operation, accelerated wear, and improved balancing.</p></noscript>
   <div id="scenario-content" hidden>
     <dl class="metric-strip" aria-live="polite">
-      <div><dt>Six-month availability</dt><dd id="metric-availability">—</dd><span id="availability-delta">Time-weighted available share</span></div>
+      <div><dt>Six-month power availability</dt><dd id="metric-availability">—</dd><span id="availability-delta">Time-weighted available share</span></div>
       <div><dt>Daily cycling</dt><dd id="metric-cycles">—</dd><span>Equivalent full cycles / day</span></div>
       <div><dt>Calendar stress</dt><dd id="metric-stress">—</dd><span>Illustrative index · baseline = 1</span></div>
       <div><dt>Year <span id="metric-year-label">10</span> capacity retained</dt><dd id="metric-capacity">—</dd><span>All equipment available · median</span></div>
     </dl>
     <section class="chart-section" id="availability-section">
       <div class="section-heading"><span>/ Availability</span><span>(01)</span></div>
-      <div class="panel-heading"><div><h2>Six months. Every interruption.</h2><p>Available share of site power, including partial outages. Full-site outages reach zero.</p></div><span class="chart-tag">180 days · 3-hour intervals</span></div>
-      <div class="plot-card"><div id="availability-chart" class="chart availability-chart" role="img" aria-label="Site availability across six months"></div>
-        <div class="legend"><span><i class="legend-solid"></i>Selected scenario</span><span><i class="legend-dash"></i>Baseline reference</span><span>Hover to inspect events</span></div>
+      <div class="panel-heading"><div><h2>Six months. Every interruption.</h2><p>Power stays relatively steady between outages. Full-pack energy capability varies by approximately ±5 percentage points.</p></div><span class="chart-tag">180 days · 3-hour intervals</span></div>
+      <div class="plot-card"><div id="availability-chart" class="chart availability-chart" role="img" aria-label="Power and full-pack energy availability across six months"></div>
+        <div class="legend"><span><i class="legend-solid"></i>Power availability</span><span><i class="legend-energy"></i>Full-pack energy availability</span><span><i class="legend-dash"></i>Baseline power</span></div>
       </div>
+      <p class="availability-definition">Both traces show percent of rated capability. Full-pack energy describes usable capacity when charged, independent of current SOC.</p>
       <div class="event-grid" id="event-ledger"></div>
       <div class="insight"><span class="insight-label">Scenario effect</span><p id="availability-insight"></p></div>
     </section>
