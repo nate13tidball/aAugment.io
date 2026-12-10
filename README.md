@@ -276,6 +276,41 @@ considering the form operational.
 
 ## Production deployment
 
+### Search and AI discovery
+
+The public crawl surface is maintained in `public/robots.txt`, `public/sitemap.xml`,
+and `public/llms.txt`. The sitemap lists the homepage, technical solution, and
+modeling demo using their canonical `https://aaugment.io/` URLs. Add new indexable
+pages to the sitemap when publishing them; omit redirects and `noindex` pages.
+No speculative `lastmod` dates are emitted.
+
+Robots permits public pages and assets, including search crawlers, while excluding
+development and API paths. Authentication still protects `/dev/`; robots is not
+access control. Existing `noindex` directives on presentations, lifetime scenarios,
+and privacy remain in place, and those pages remain crawlable so bots can read them.
+
+`llms.txt` supplies a concise public-content guide following the
+[llms.txt proposal](https://llmstxt.org/). `index.md` is a curated Markdown homepage
+summary; update it alongside changes to the public offering. It contains no private
+research or customer records. The homepage links its Markdown alternate, and the
+three indexable pages link the guide using `rel="describedby"`.
+An `llms-full.txt` duplicate is unnecessary for this small site.
+
+The homepage declares Organization, WebSite, and WebPage JSON-LD using the approved
+logo and existing share image. Indexable pages have canonical URLs, unique titles,
+descriptions, and Open Graph/Twitter previews. Validate with:
+
+```bash
+~/.venvs/augment-wh/bin/python -m unittest -v test_seo
+```
+
+These files support discovery; they do not guarantee indexing, ranking, or AI citations.
+[Google's AI search guidance](https://developers.google.com/search/docs/appearance/ai-features)
+continues to emphasize standard SEO and useful public content.
+In an owner-verified Google Search Console or Bing Webmaster Tools property, submit
+`https://aaugment.io/sitemap.xml` and inspect the three canonical URLs. Repository
+checks do not establish account verification, sitemap submission, or indexing status.
+
 **Vercel serves the production site at `https://aaugment.io/`.** The `augment-wh.com`
 Vercel project deploys `main` from this repository. Its middleware permanently
 redirects both `augment-wh.com` and `www.augment-wh.com` to `aaugment.io`, retaining

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /dev/
+Disallow: /api/
+
+Sitemap: https://aaugment.io/sitemap.xml

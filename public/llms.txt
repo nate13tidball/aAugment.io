@@ -1,0 +1,24 @@
+# aAugment
+
+> aAugment offers best-in-industry scenario planning, battery augmentation, and controls integration for existing utility-scale energy storage sites.
+
+Base URL: https://aaugment.io/
+
+aAugment positions itself as a first choice for battery owners planning additional capacity and long-term site value.
+
+The public modeling examples use illustrative assumptions, not measured customer results or site-specific proposals.
+
+## Company
+
+- [Company overview](https://aaugment.io/index.md): Markdown summary of the offering, planning scope, and contact route.
+- [Homepage](https://aaugment.io/): Battery augmentation, controls integration, and site assessment.
+
+## Technical explanations
+
+- [Technical solution](https://aaugment.io/solution-explained/): Illustrated lifetime site planning and staged battery additions; financial scenarios are illustrative.
+- [Modeling demo](https://aaugment.io/modeling-demos/): Synthetic cell aging, capacity recovery, dispatch examples, and investment scenarios.
+
+## Optional
+
+- [Contact](https://aaugment.io/#contact): Inquiry form for site and partnership discussions.
+- [Privacy](https://aaugment.io/privacy/): Website analytics choices and inquiry handling.
