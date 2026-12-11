@@ -15,6 +15,8 @@ The public modeling examples use illustrative assumptions, not measured customer
 
 ## Technical explanations
 
+- [Technical Library](https://aaugment.io/technical-library/): Animated explanations, interactive modeling demos, and downloadable resources.
+
 - [Technical solution](https://aaugment.io/solution-explained/): Illustrated lifetime site planning and staged battery additions; financial scenarios are illustrative.
 - [Modeling demo](https://aaugment.io/modeling-demos/): Synthetic cell aging, capacity recovery, dispatch examples, and investment scenarios.
 

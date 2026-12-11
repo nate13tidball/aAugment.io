@@ -521,3 +521,18 @@ configuration and collected traffic; zero traffic is distinct from an API error.
 `/lifetime-scenarios/` is a separate public, synthetic presentation page, linked as **Lifetime Scenarios** in the shared menu. Three scenarios connect six-month availability, representative two-day cycling, extracted operating parameters, and 25-year capacity distributions. The year slider links the histogram, selected-year error bar, and capacity summary. No customer records or calibrated probabilities are published.
 
 Canonical source and assumptions live in the parent repository at `modeling/degradation/mechanistic_cell/scenario_demo/`; `public/lifetime-scenarios/` is its deployment copy. Rebuild using that folder's `build.py --output aAugment.io/public/lifetime-scenarios` from the parent, then run this repository's `scripts/sync_site_header.py`. `provenance.json` records source hashes. The demo reuses the pinned Plotly CDN bundle, shared header, and theme controls. Check interactions with `node test_lifetime_scenarios.mjs`.
+
+## Technical Library
+
+`/technical-library/` connects the public animated explanation and high-level
+modeling demo. It is linked from the homepage and shared menu, with return links
+on both detail pages. Each resource has its own permanent page and an optional
+download; current downloads reuse the public overview PNG and synthetic cell
+scenario JSON. The PNG is a single overview image, not the full animated deck.
+
+To publish another technical document, add an article to
+`public/technical-library/index.html` with a title, short summary, format, and
+public page/download links. Place approved downloadable files under `public/`
+and label their actual format; do not link private repository paths. Add new
+indexable pages to `public/sitemap.xml`, include their canonical/social metadata,
+and run the shared-header sync and normal site checks.
