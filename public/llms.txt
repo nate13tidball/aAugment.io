@@ -20,6 +20,8 @@ The public modeling examples use illustrative assumptions, not measured customer
 - [Technical solution](https://aaugment.io/solution-explained/): Illustrated lifetime site planning and staged battery additions; financial scenarios are illustrative.
 - [Modeling demo](https://aaugment.io/modeling-demos/): Synthetic cell aging, capacity recovery, dispatch examples, and investment scenarios.
 
+- [CATL LFP Cell Model](https://aaugment.io/technical-library/catl-lfp-cell-model/): Eleven-page PDF with equations, 28 fitted coefficients, and lifetime scenarios; real reference specifications and synthetic calibration data.
+
 ## Optional
 
 - [Contact](https://aaugment.io/#contact): Inquiry form for site and partnership discussions.

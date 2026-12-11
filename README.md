@@ -527,8 +527,8 @@ Canonical source and assumptions live in the parent repository at `modeling/degr
 `/technical-library/` connects the public animated explanation and high-level
 modeling demo. It is linked from the homepage and shared menu, with return links
 on both detail pages. Each resource has its own permanent page and an optional
-download; current downloads reuse the public overview PNG and synthetic cell
-scenario JSON. The PNG is a single overview image, not the full animated deck.
+download; downloads include the public overview PNG, synthetic cell scenario JSON,
+and CATL cell-model PDF. The PNG is a single overview image, not the full animated deck.
 
 To publish another technical document, add an article to
 `public/technical-library/index.html` with a title, short summary, format, and
@@ -536,3 +536,17 @@ public page/download links. Place approved downloadable files under `public/`
 and label their actual format; do not link private repository paths. Add new
 indexable pages to `public/sitemap.xml`, include their canonical/social metadata,
 and run the shared-header sync and normal site checks.
+
+### CATL LFP Cell Model report
+
+`/technical-library/catl-lfp-cell-model/` hosts the eleven-page report published
+on December 11, 2026, with a direct PDF download and links into its main sections.
+It uses real CATL reference specifications and synthetic calibration observations;
+the page does not present the fit as measured CATL lifetime validation.
+
+The PDF is a byte-identical deployment copy of the approved report produced by
+the parent repository's `modeling.cell_model.catl_synthetic_document` builder.
+Its SHA-256 is `7d60b5a86666bf59dd2cc1cd3bf50d13bd72e443db748a7bb55c96c172564348`.
+`cover.png` is a Poppler rendering of that PDF's first page at 800 pixels high.
+When replacing the approved report, refresh the PDF, cover, page references,
+file size and this provenance hash together.
